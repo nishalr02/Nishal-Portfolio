@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Achievements</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Professional Structural Architecture & Theme Overrides */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            /* Premium Fluid Shifting Dark Ambient Matrix Background */
+            background: linear-gradient(-45deg, #000000, #001226, #002244, #003366, #000000);
+            background-size: 400% 400%;
+            animation: bg 10s ease infinite; /* Ultra-smooth loop cycle */
+            margin: 0;
+            padding: 0;
+            color: white;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes bg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphic Navigation Bar */
+        nav {
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: cyan;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: cyan;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .container {
+            text-align: center;
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 3px;
+            background: cyan;
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Achievements Flex/Grid Matrix Setup */
+        .achievements-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            width: 100%;
+        }
+
+        /* Pure Glassmorphic Original Glowing Cards Layout */
+        .card, .card-link {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            width: 280px;
+            padding: 40px 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.6;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: show 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            text-decoration: none;
+            color: white;
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card:hover, .card-link:hover {
+            transform: scale(1.05) translateY(-8px);
+            box-shadow: 0 0 35px rgba(255, 255, 0, 0.35);
+            border-color: yellow;
+            background: rgba(255, 255, 255, 0.08);
+            color: yellow;
+        }
+
+        /* Professional Dropdown Panels styling framework */
+        .details-box {
+            max-width: 900px;
+            margin: 40px auto;
+            background: rgba(11, 15, 25, 0.9);
+            backdrop-filter: blur(12px);
+            border: 2px solid cyan;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.15);
+            display: none; /* Soft structural visibility handler state */
+            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .events-flex {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .event-item {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .event-item:hover {
+            border-color: rgba(255, 255, 0, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .event-item img {
+            width: 100%;
+            max-width: 240px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .event-item img:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 20px rgba(255, 255, 0, 0.4);
+        }
+
+        .event-item h3 {
+            color: yellow;
+            margin: 20px 0 10px 0;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .event-item p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        @keyframes show {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="certificates.html">Certificates</a>
+    <a href="achievements.html">Achievements</a>
+</nav>
+
+<div class="container">
+
+    <h1>Achievements</h1>
+
+    <div class="achievements-grid">
+        
+        <a href="https://leetcode.com/u/your_username/" target="_blank" class="card-link">
+            Solved 100+ Coding Problems
+        </a>
+
+        <div class="card" onclick="toggleEvents()">
+            Participated in Technical Events
+        </div>
+
+        <div class="card" onclick="location.href='portfolio.html'">
+            Built Web Projects
+        </div>
+
+    </div>
+
+    <div id="eventDetails" class="details-box">
+        <div class="events-flex">
+            
+            <div class="event-item">
+                <img src="img/k.jpeg" alt="Kongu Event Image">
+                <h3>Kongu Engineering College - Erode</h3>
+                <p>Won <b>3rd prize</b> in Project Presentation.</p>
+            </div>
+
+            <div class="event-item">
+                <img src="img/s.jpeg" alt="Govt College Img">
+                <h3>Government College Of Engineering - Salem</h3>
+                <p>Won <b>1st Prize</b> in Project Presentation.</p>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+function toggleEvents() {
+    var details = document.getElementById("eventDetails");
+    
+    if (details.style.display === "block") {
+        details.style.display = "none";
+    } else {
+        details.style.display = "block";
+        setTimeout(function() {
+            details.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 150);
+    }
+}
+</script>
+
+</body>
+</html>

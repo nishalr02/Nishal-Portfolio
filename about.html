@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Nishal R</title>
+
+    <style>
+        /* Global Reset & Professional Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #000000, #001226, #002244, #003366, #000000);
+            background-size: 400% 400%;
+            animation: bg 10s ease infinite; 
+            color: #e2e8f0;
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        @keyframes bg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        html {
+            scroll-behavior: smooth;
+            height: 100%;
+        }
+
+        /* Ambient Floating Particle Container Fix */
+        .particle-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .ambient-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(56, 189, 248, 0.35);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatParticle 7s linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.7; }
+            100% { transform: translateY(-5vh) scale(1.3); opacity: 0; }
+        }
+
+        /* Professional Glassmorphic Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 20px;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover { color: #38bdf8; }
+        nav a::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2.5px;
+            background: linear-gradient(90deg, #38bdf8, #0077ff); border-radius: 10px; transition: width 0.3s ease;
+        }
+        nav a:hover::after { width: 100%; }
+
+        /* Centralized Container */
+        .container {
+            max-width: 1100px;
+            margin: 50px auto 40px auto;
+            padding: 0 40px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 10%, rgba(56, 189, 248, 0.08), transparent 60%);
+            position: relative;
+            z-index: 10;
+            flex: 1; /* Pushes footer neatly to bottom absolute limit without extra scroll */
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 3px;
+            background: #38bdf8;
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* About Layout Flex Setup */
+        .about-flex {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        /* Profile Frame Setup */
+        .profile-img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid rgba(56, 189, 248, 0.3);
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.03) translateY(-4px);
+            border-color: #38bdf8;
+            box-shadow: 0 15px 35px rgba(56, 189, 248, 0.25);
+        }
+
+        /* Premium Glassmorphic Info Card with Blue Hover Glow */
+        .about-text {
+            flex: 1;
+            min-width: 320px;
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 35px;
+            text-align: left;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1.2s ease-out forwards;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+
+        .about-text:hover {
+            background: rgba(56, 189, 248, 0.01);
+            border-color: #38bdf8;
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+        }
+
+        .about-text h2 {
+            color: #ffffff;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+
+        .about-text:hover h2 {
+            color: #38bdf8;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .about-text strong {
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        /* Integrated Sub Skills Section */
+        .skills-section {
+            margin-top: 35px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 25px;
+        }
+
+        .skills-section h3 {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .skill-tags {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Interactive Tag System */
+        .tag {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tag:hover {
+            transform: translateY(-3px);
+            background: rgba(30, 41, 59, 0.9);
+            border-color: #38bdf8;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
+        }
+
+        /* Footer Architecture */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 35px 0;
+            text-align: center;
+            background: #070a10;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            margin-top: auto; /* Layout gap handling perfectly matches screen border edges */
+        }
+
+        footer h5 {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .about-flex { flex-direction: column; align-items: center; }
+            .about-text { min-width: 100%; }
+            .container { padding: 0 20px; margin: 30px auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particle-container" id="particleMatrix"></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="certificates.html">Certificates</a>
+        <a href="achievements.html">Achievements</a>
+    </nav>
+
+    <div class="container">
+        <h1>About Me</h1>
+
+        <div class="about-flex">
+            <img src="img/ni1.jpeg" class="profile-img" alt="Nishal R">
+
+            <div class="about-text">
+                <h2>Hi, I'm Nishal R</h2>
+                <p>
+                    I am <strong>Nishal R</strong>, a third-year <strong>Electronics and Communication Engineering</strong> student at <strong>Kongu Engineering College</strong>.
+                    I have a strong interest in <strong>Embedded Systems</strong>, <strong>IoT</strong>, and <strong>Software Development</strong>, with hands-on experience in microcontroller-based applications and hardware-software integration.
+                </p>
+
+                <p>
+                    My technical skills include <strong>C</strong>, <strong>C++</strong>, <strong>Java</strong>, <strong>Python</strong>, <strong>Embedded C</strong>, and fundamental knowledge of <strong>FPGA</strong> and <strong>VLSI Design</strong>.
+                    I have worked on several embedded projects involving <strong>8051 Microcontrollers</strong>, sensor interfacing, motor control, and monitoring systems.
+                    I am passionate about <strong>Problem Solving</strong>, <strong>Continuous Learning</strong>, and exploring emerging technologies.
+                </p>
+
+                <p>
+                    Through technical events, project expos, certifications, and industrial training, I have strengthened both my technical and teamwork skills.
+                    I am committed to building innovative solutions and continuously expanding my expertise in <strong>Embedded Systems</strong>, <strong>IoT</strong>, and modern software technologies.
+                </p>
+                
+                <div class="skills-section">
+                    <h3>Technical Skills:</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Full Stack Development</span>
+                        <span class="tag">React.js</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Embedded Systems</span>
+                        <span class="tag">Microcontroller Programming</span>
+                        <span class="tag">RTL Design (Verilog HDL)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <h5>Nishal Portfolio © 2026</h5>
+    </footer>
+
+    <script>
+        // Restructured Spark Node Matrix targeting specifically to particleContainer view layout
+        function createAmbientSparks() {
+            const wrapper = document.getElementById("particleMatrix");
+            if (!wrapper) return;
+            const count = 15;
+            for (let i = 0; i < count; i++) {
+                let spark = document.createElement("div");
+                spark.className = "ambient-particle";
+                spark.style.left = Math.random() * 100 + "%";
+                spark.style.top = Math.random() * 100 + "%";
+                spark.style.animationDelay = Math.random() * 5 + "s";
+                spark.style.animationDuration = (Math.random() * 4 + 4) + "s";
+                wrapper.appendChild(spark);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            createAmbientSparks();
+        });
+    </script>
+</body>
+</html>
